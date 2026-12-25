@@ -1,0 +1,82 @@
+﻿"DATOS"
+p[1]=7
+T[3]=540 
+p[3]=16000 
+T_prime[3]=T[3]
+p_prime[3]=2500 
+eta_sBB=0,8
+eta_mBB=0,96
+eta_sTA=0,87
+eta_sTB=0,87
+eta_mTA=0,97
+eta_mTB=0,97
+eta_Cald=0,90
+H_C=28000 
+Ne=250 
+N_e = 250000
+{Pto 1}
+ 
+x[1]=0
+h[1]=Enthalpy(Steam;p=p[1];x=x[1])
+s[1]=Entropy(Steam;p=p[1];x=x[1])
+{Pto 2-2s}
+p_s[2]=p[3]
+s_s[2]=s[1]
+h_s[2]=enthalpy(Steam;P=p_s[2];s=s_s[2])
+ 
+eta_sBB=(h_s[2]-h[1])/(h[2]-h[1])
+ 
+{Pto 3}
+ 
+ 
+h[3]=enthalpy(Steam;T=T[3];P=p[3])
+s[3]=entropy(Steam;T=T[3];P=p[3])
+{Pto 4's-4'}
+s_prime_s[4]=s[3]
+p_prime_s[4]=p_prime[3]
+h_prime_s[4]=enthalpy(Steam;P=p_prime_s[4];s=s_prime_s[4])
+ 
+eta_sTA=(h[3]-h_prime[4])/(h[3]-h_prime_s[4])
+p_prime[4]=p_prime[3]
+x_prime[4]=quality(Steam;P=p_prime[4];h=h_prime[4])
+{Pto 3'}
+ 
+ 
+h_prime[3]=enthalpy(Steam;T=T_prime[3];P=p_prime[3])
+s_prime[3]=entropy(Steam;T=T_prime[3];P=p_prime[3])
+{Pto 4s-4}
+s_s[4]=s_prime[3]
+p_s[4]=p[1]
+h_s[4]=enthalpy(Steam;P=p_s[4];s=s_s[4])
+ 
+eta_sTB=(h_prime[3]-h[4])/(h_prime[3]-h_s[4])
+p[4]=p[1]
+x[4]=quality(Steam;P=p[4];h=h[4])
+{RESULTADOS}
+"Trabajos indicados"
+w_BB= (h[2]-h[1])
+w_TA= h[3]-h_prime[4]
+w_TB= (h_prime[3]-h[4])
+w_B =w_BB
+w_T = w_TA+w_TB
+"Trabajos y calores especificos efectivos"
+ 
+eta_mTA=w_eTA/w_TA
+ 
+eta_mTB=w_eTB/w_TB
+ 
+eta_mBB=w_BB/w_eBB
+ 
+ 
+eta_Cald=q_Cald/q_eCald
+m_dot*q_eCald=m_f*H_C
+w_eB = w_eBB
+w_eT = w_eTA+w_eTB
+"Calores indicados"
+q_Cald = (h[3]-h[2])+(h_prime[3]-h_prime[4])
+q_Cond=(h[4]-h[1])
+"Rendimientos"
+eta_i = (w_T-w_B)/q_cald
+eta_e = (w_eT-w_eB)/q_eCald
+"Potencias"
+m_dot=N_e/( w_eT-w_eB)
